@@ -1,0 +1,26 @@
+/*-------- 宇宙 --------*/
+/* js/photo.js が body に足す three.js の canvas。本文の後ろに敷く */
+html { background-color: #000; }
+
+#space {
+	position: fixed;
+	top: 0;
+	left: 0;
+	z-index: -1;
+}
+
+[canvas=container] { background-color: transparent; }
+
+/* 宇宙の上では白、開いたメニュー (明るい背景) の上では黒にする */
+.menu-button { color: #fff; }
+.menu-open .menu-button { color: var(--color-text); }
+
+#no-webgl,
+noscript p {
+	color: #fff;
+}
+
+#no-webgl,
+noscript p {
+	text-align: center;
+}

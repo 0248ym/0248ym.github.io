@@ -1,0 +1,71 @@
+<!DOCTYPE HTML>
+<html lang="ja-JP">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Photo</title>
+
+	<link rel="stylesheet" href="/lib/normalize/normalize.css">	
+	<link rel="stylesheet" href="/lib/fonts/dm-serif-display/latin-400.css">
+	<link rel="stylesheet" href="/lib/fonts/biz-udpmincho/400.css">
+	<link rel="stylesheet" href="/css/style.css">
+	<link rel="stylesheet" href="/css/photo.css">
+</head>
+
+
+<body>
+	<div class="menu-button">Menu</div>
+
+	<!-- メニュー Start -->
+	<div id="slidebar"></div>
+	<!-- メニュー End -->
+
+	
+	<!-- 内容 Start -->
+	<div canvas="container">
+		<div  class="contents">
+			<p id="no-webgl" hidden>このブラウザでは写真を表示できません。</p>
+			<noscript><p>写真を表示するには JavaScript を有効にしてください。</p></noscript>
+
+			<!-- 写真の一覧。画面には出さず、js/photo.js が three.js のテクスチャに使い、クリック時に Intense で開く。 -->
+			<ul id="photo-list" hidden>
+				<li><img class="intense" src="./img/thumbnail_20190905_2.jpg" data-image="./img/20190905_2.jpg" data-title="" data-caption="@熊本県" alt="熊本県で撮影した写真" loading="lazy"></li>
+				<li><img class="intense" src="./img/thumbnail_20190905_1.jpg" data-image="./img/20190905_1.jpg" data-title="" data-caption="@熊本県" alt="熊本県で撮影した写真" loading="lazy"></li>
+				<li><img class="intense" src="./img/thumbnail_20190512_1.jpg" data-image="./img/20190512_1.jpg" data-title="" data-caption="@東京都" alt="東京都で撮影した写真" loading="lazy"></li>
+				<li><img class="intense" src="./img/thumbnail_20190407_1.jpg" data-image="./img/20190407_1.jpg" data-title="" data-caption="@埼玉県" alt="埼玉県で撮影した写真" loading="lazy"></li>
+				<li><img class="intense" src="./img/thumbnail_20181029_2.jpg" data-image="./img/20181029_2.jpg" data-title="" data-caption="@香川県" alt="香川県で撮影した写真" loading="lazy"></li>
+				<li><img class="intense" src="./img/thumbnail_20181029_1.jpg" data-image="./img/20181029_1.jpg" data-title="" data-caption="@香川県" alt="香川県で撮影した写真" loading="lazy"></li>
+				<li><img class="intense" src="./img/thumbnail_20180225_1.jpg" data-image="./img/20180225_1.jpg" data-title="" data-caption="@宮城県" alt="宮城県で撮影した写真" loading="lazy"></li>
+				<li><img class="intense" src="./img/thumbnail_20180131_1.jpg" data-image="./img/20180131_1.jpg" data-title="" data-caption="@自宅" alt="自宅で撮影した写真" loading="lazy"></li>
+				<li><img class="intense" src="./img/thumbnail_20170815_1.jpg" data-image="./img/20170815_1.jpg" data-title="" data-caption="@奈良県" alt="奈良県で撮影した写真" loading="lazy"></li>
+				<li><img class="intense" src="./img/thumbnail_20161204_1.jpg" data-image="./img/20161204_1.jpg" data-title="" data-caption="@栃木県" alt="栃木県で撮影した写真" loading="lazy"></li>
+				<li><img class="intense" src="./img/thumbnail_20161112_1.jpg" data-image="./img/20161112_1.jpg" data-title="" data-caption="@京都府" alt="京都府で撮影した写真" loading="lazy"></li>
+				<li><img class="intense" src="./img/thumbnail_20160820_2.jpg" data-image="./img/20160820_2.jpg" data-title="" data-caption="@長崎県" alt="長崎県で撮影した写真" loading="lazy"></li>
+				<li><img class="intense" src="./img/thumbnail_20160820_1.jpg" data-image="./img/20160820_1.jpg" data-title="" data-caption="@長崎県" alt="長崎県で撮影した写真" loading="lazy"></li>
+				<li><img class="intense" src="./img/thumbnail_20160214_1.jpg" data-image="./img/20160214_1.jpg" data-title="" data-caption="@岩手県" alt="岩手県で撮影した写真" loading="lazy"></li>
+				<li><img class="intense" src="./img/thumbnail_20160116_1.jpg" data-image="./img/20160116_1.jpg" data-title="" data-caption="@山梨県" alt="山梨県で撮影した写真" loading="lazy"></li>
+				<li><img class="intense" src="./img/thumbnail_20150923_1.jpg" data-image="./img/20150923_1.jpg" data-title="" data-caption="@北海道" alt="北海道で撮影した写真" loading="lazy"></li>
+			</ul>
+	
+	
+
+		</div>
+		
+	</div>
+	<!-- 内容 End -->
+	
+	
+	<script type="text/javascript" src="/lib/intense/intense.min.js"></script>
+		
+	<script type="text/javascript" src="/js/common.js"></script>
+	<script type="module" src="/js/photo.js"></script>
+	
+	
+	<script>
+		let elements = document.querySelectorAll( '.intense' );
+		Intense( elements );
+	</script>
+    
+</body>
+
+</html>

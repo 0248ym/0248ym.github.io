@@ -1,0 +1,9 @@
+/* DM Serif Display (SIL Open Font License 1.1、LICENSE)。npm の @fontsource/dm-serif-display 5.3.0 の latin-400.css から woff の指定を除いたもの */
+/* dm-serif-display-latin-400-normal */
+@font-face {
+  font-family: 'DM Serif Display';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(./files/dm-serif-display-latin-400-normal.woff2) format('woff2');
+}

@@ -1,0 +1,297 @@
+/*--------------------------------
+  PC表示
+--------------------------------*/
+
+/*-------- 全体 --------*/
+/* フォントと色 (フォントは lib/fonts/ の CSS を各ページで読み込む) */
+:root {
+
+	--font-serif: "DM Serif Display", "BIZ UDPMincho", serif;	/* 欧文は DM Serif Display、和文は BIZ UDP明朝 */
+	--font-sans: system-ui, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+	--color-bg: #fbfbf8;
+	--color-text: #111;
+	--color-sub: #777;
+
+}
+
+a { text-decoration:none; }
+#fixed-header a, [off-canvas] a { color: inherit; }
+
+html { background-color: var(--color-bg); }
+
+/* 文字の大きさ: 画面幅 / 60 を 16px〜20px に収める */
+body {
+
+	font-size: clamp(16px, 100vw / 60, 20px);
+	font-family: var(--font-sans);
+	color: var(--color-text);
+
+}
+
+
+
+/*-------- 画面の骨組みとメニューの開閉 --------*/
+/* 本文 ([canvas=container]) だけをスクロールさせ、メニュー ([off-canvas]) を画面全体に重ねる。
+   js/common.js が html に menu-open を付け外しし、開閉の動きはここで付ける。 */
+html, body, [canvas=container], [off-canvas] {
+
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+
+}
+
+html, body {
+
+	width: 100%;
+	height: 100%;
+	overflow: hidden;
+
+}
+
+[canvas=container] {
+
+	position: relative;
+	z-index: 1;
+	width: 100%;
+	height: 100%;
+	overflow-y: auto;
+	background-color: var(--color-bg);
+
+}
+
+[canvas=container]::after {
+
+	content: '';
+	display: table;
+	clear: both;
+
+}
+
+[off-canvas] {
+
+	position: fixed;
+	inset: 0;
+	z-index: 2;
+	overflow-y: auto;
+	background-color: var(--color-bg);
+	color: var(--color-text);
+	opacity: 0;
+	visibility: hidden;
+	/* 閉じるときは、消え終わってから隠す */
+	transition: opacity 200ms, visibility 0s 200ms;
+
+}
+
+.menu-open [off-canvas] {
+
+	opacity: 1;
+	visibility: visible;
+	transition: opacity 200ms;
+
+}
+
+@media print {
+
+	[off-canvas], .menu-button { display: none !important; }
+
+}
+
+
+
+/*-------- ヘッダー --------*/
+/* ボタンと重ならないよう上を空け、タイトルの下に細い線を引く */
+#fixed-header {
+
+	max-width: 720px;
+	margin: 0 auto;
+	padding: 64px 0 12px;
+	border-bottom: 1px solid var(--color-text);
+
+}
+
+.title {
+
+	font-family: var(--font-serif);
+	font-size: 40px;
+	font-weight: 400;
+	letter-spacing: .02em;
+	line-height: 1.2;
+
+}
+
+
+/*-------- メニュー --------*/
+.menu-button {
+
+	position: fixed;
+	top: 20px;
+	left: 20px;
+	z-index: 3;
+	font-size: 14px;
+	letter-spacing: .1em;
+	line-height: 1;
+	color: var(--color-text);
+	cursor: pointer;
+	user-select: none;
+
+}
+
+.menu-button::before { content: "≡ "; font-size: 18px; }
+.menu-open .menu-button::before { content: "× "; }
+
+/* 開いたメニューの中身は、本文と同じ幅にそろえる */
+.searchbox {
+
+	display: flex;
+	max-width: 720px;
+	margin: 64px auto 0;
+	border-bottom: 1px solid var(--color-text);
+
+}
+
+.searchbox input[type=text] {
+
+	flex: 1;
+	min-width: 0;
+	padding: 6px 0;
+	border: 0;
+	background: none;
+	font: inherit;
+	font-size: 14px;
+
+}
+
+.searchbutton {
+
+	border: 0;
+	background: none;
+	font: inherit;
+	font-size: 14px;
+	cursor: pointer;
+
+}
+
+.menu-list {
+
+	max-width: 720px;
+	margin: 24px auto 64px;
+	padding: 0;
+	list-style: none;
+	column-count: 2;
+	column-gap: 40px;
+	counter-reset: menu;
+
+}
+
+/* 大分類: 明朝の見出しに 01, 02 ... の番号を振る */
+.menu-list > li {
+
+	break-inside: avoid;
+	margin-bottom: 16px;
+	font-family: var(--font-serif);
+	font-size: 20px;
+
+}
+
+.menu-list > li::before {
+
+	counter-increment: menu;
+	content: counter(menu, decimal-leading-zero) " ";
+	color: var(--color-sub);
+	font-size: 12px;
+
+}
+
+.menu-list > li > a:hover { text-decoration: underline; }
+
+/* 小分類: ゴシックで小さく灰色に */
+.menu-list ul {
+
+	margin: 4px 0 0;
+	padding: 0 0 0 26px;
+	list-style: none;
+
+}
+
+.menu-list ul li {
+
+	font-family: var(--font-sans);
+	font-size: 13px;
+	line-height: 1.8;
+	color: var(--color-sub);
+
+}
+
+.menu-list ul a:hover { color: var(--color-text); }
+
+
+/*-------- 本文 --------*/
+.contents {
+
+	max-width: 720px;
+	width: 100%;
+	margin-top: 20px;
+    margin-bottom: 20px;
+	margin-left: auto;
+	margin-right: auto;
+
+}
+
+.contents-title {
+
+	font-size: 28px;
+	text-align: center;
+    margin: 20px 0px;
+
+}
+
+.last-update-date {
+
+    margin: 20px;
+    text-align: right;
+
+}
+
+
+/*--------------------------------
+  TAB表示
+--------------------------------*/
+
+@media screen and (max-width: 959px){
+
+/*-------- ヘッダー・メニュー・本文 --------*/
+#fixed-header,
+.searchbox,
+.menu-list,
+.contents {
+
+	max-width: 80%;
+
+}
+
+}
+
+
+/*--------------------------------
+  SP表示
+--------------------------------*/
+
+@media screen and (max-width: 559px){
+
+/*-------- ヘッダー --------*/
+.title { font-size: 32px; }
+
+
+/*-------- メニュー --------*/
+.menu-list { column-count: 1; }
+
+
+/*-------- 本文 --------*/
+.last-update-date {
+
+    text-align: center;
+
+}
+
+}
